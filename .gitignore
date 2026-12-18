@@ -1,0 +1,19 @@
+# Local configuration
+.env*
+.venv/
+*.key
+*.pem
+*.p12
+.DS_Store
+
+# Python caches and generated results
+__pycache__/
+*.py[cod]
+*.log
+*.csv
+*.json
+*.html
+*.xlsx
+*.zip
+!data/estimates.csv
+!data/neighbours.csv
