@@ -40,22 +40,13 @@ The [Compare page](https://londonhealthatlas.org/compare/) lets you view the two
 | Fine particles (PM₂.₅) | Annual mean outdoor concentration near homes, weighted by resident population (µg/m³) | [London Atmospheric Emissions Inventory](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g), 2022 |
 | Nitrogen dioxide (NO₂) | Annual mean outdoor concentration near homes, weighted by resident population (µg/m³) | [London Atmospheric Emissions Inventory](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g), 2022 |
 
-## Rebuild the tables
+## How the tables were prepared
 
 The [Gaps page](https://londonhealthatlas.org/gaps/) includes the eligible estimates and shared boundaries that power its interactive charts. The [downloadable results](https://londonhealthatlas.org/data/neighbouring-gaps.csv) contain only the comparisons that meet the adjusted significance threshold. Starting the analysis with that download would omit most tests.
 
-Run these commands from the repository root to check the inputs against the current website. Use a fresh output directory.
+[prepare.py](../prepare.py) reads the JSON data block in the Gaps page HTML. It selects just the area codes, four sets of estimates and confidence limits, and neighbour pairs. It ignores any precomputed significance thresholds. Each edge identifier encodes two zero-based row positions. Dividing it by the number of rows gives the first position as the quotient and the second as the remainder.
 
-```sh
-curl -fsSL https://londonhealthatlas.org/gaps/ -o gaps.html
-python3 prepare.py gaps.html rebuilt
-diff data/estimates.csv rebuilt/estimates.csv
-diff data/neighbours.csv rebuilt/neighbours.csv
-```
-
-[prepare.py](../prepare.py) reads the JSON data block in the saved HTML. It selects just the area codes, four sets of estimates and confidence limits, and neighbour pairs. It ignores any precomputed significance thresholds. Each edge identifier encodes two zero-based row positions. Dividing it by the number of rows gives the first position as the quotient and the second as the remainder.
-
-The extraction depends on the page format. If the source changes, check the period, fields and geography before comparing releases. The bundled tables keep this analysis reproducible offline.
+The extraction depends on the page format. The period, fields and geography must match for two releases to be comparable.
 
 ## Analysis output
 
@@ -67,6 +58,6 @@ The optional output of [analysis.py](../analysis.py) contains one row per eligib
 
 Source: Office for National Statistics licensed under the [Open Government Licence v.3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS data © Crown copyright and database right 2026. See [ONS geography licences](https://www.ons.gov.uk/methodology/geography/licences).
 
-The neighbourhood names used in the Camden example come from the [House of Commons Library](https://houseofcommonslibrary.github.io/msoanames/). Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright/open-parliament-licence/).
+The Atlas uses neighbourhood names from the [House of Commons Library](https://houseofcommonslibrary.github.io/msoanames/). Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright/open-parliament-licence/).
 
 When quoting a result, cite the original ONS dataset and [The London Health Atlas](https://londonhealthatlas.org/sources/#cite). Include the neighbourhoods, measure, population, period and date accessed.
