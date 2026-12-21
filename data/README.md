@@ -25,6 +25,21 @@ A blank set of three cells means the Atlas has no eligible comparison for that a
 
 The pairs cover the whole geography. Whether a pair contributes to a particular test depends on the availability of both estimates for that series.
 
+## Living conditions in the Atlas
+
+The [Compare page](https://londonhealthatlas.org/compare/) lets you view the two selected neighbourhoods alongside other London areas on a scatterplot. The health estimate varies with the selected measure and sex. Each living condition describes the whole neighbourhood and keeps the same value across those selections. The gap analysis in this repository uses only the health estimates, their confidence limits and the shared boundaries.
+
+| Living condition | What the Atlas shows | Source and period |
+| --- | --- | --- |
+| Household income after housing costs | Estimated mean annual disposable household income in pounds, adjusted for household size and composition | [ONS small-area income estimates](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/smallareaincomeestimatesformiddlelayersuperoutputareasenglandandwales), 2022/23 |
+| Income deprivation | Estimated percentage of residents experiencing deprivation related to low income | [English Indices of Deprivation](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025), 2025 index |
+| Employment deprivation | Estimated percentage of residents aged 18 to 66 involuntarily excluded from work | [English Indices of Deprivation](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025), 2025 index, based on 2022/23 |
+| Overcrowded households | Percentage of households with at least one bedroom fewer than they need under the Bedroom Standard | [Census 2021, TS052](https://www.nomisweb.co.uk/datasets/c2021ts052) |
+| No qualifications | Percentage of residents aged 16 or over reporting no qualifications | [Census 2021, TS067](https://www.nomisweb.co.uk/datasets/c2021ts067) |
+| Access to green or blue space | Percentage of households within a modelled 15-minute walk of qualifying green space, water or a public right of way | [Defra access statistics](https://www.gov.uk/government/statistics/access-to-green-and-blue-space-in-england), 2025 |
+| Fine particles (PM₂.₅) | Annual mean outdoor concentration near homes, weighted by resident population (µg/m³) | [London Atmospheric Emissions Inventory](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g), 2022 |
+| Nitrogen dioxide (NO₂) | Annual mean outdoor concentration near homes, weighted by resident population (µg/m³) | [London Atmospheric Emissions Inventory](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g), 2022 |
+
 ## Rebuild the tables
 
 The [Gaps page](https://londonhealthatlas.org/gaps/) includes the eligible estimates and shared boundaries that power its interactive charts. The [downloadable results](https://londonhealthatlas.org/data/neighbouring-gaps.csv) contain only the comparisons that meet the adjusted significance threshold. Starting the analysis with that download would omit most tests.
